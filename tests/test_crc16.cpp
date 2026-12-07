@@ -6,3 +6,15 @@ TEST(Crc16CcittFalse, MatchesCatalogueCheckValue) {
     constexpr std::array<std::uint8_t, 9> input{'1','2','3','4','5','6','7','8','9'};
     EXPECT_EQ(cdh::crc16_ccitt_false(input), 0x29B1);
 }
+
+TEST(Crc16CcittFalse, EmptyInputReturns____) {
+    // code
+}
+
+TEST(Crc16CcittFalse, SingleBitFlipChangesCrc) {
+    // code
+}
+
+TEST(Crc16CcittFalse, SingleByteMatchesReference) {
+    //code
+}
