@@ -1,5 +1,8 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 jobs:
   build-and-test:
@@ -12,3 +15,28 @@ jobs:
         run: cmake --build build
       - name: Test
         run: ctest --test-dir build --output-on-failure
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install gcovr
+        run: pip install gcovr==8.9
+      - name: Configure
+        run: cmake -S . -B build-cov -DCMAKE_BUILD_TYPE=Debug -DCDH_ENABLE_COVERAGE=ON
+      - name: Build
+        run: cmake --build build-cov
+      - name: Test
+        run: ctest --test-dir build-cov --output-on-failure
+      - name: Coverage report
+        run: >
+          gcovr --root . --filter src/ --txt-metric branch
+          --html-details coverage.html
+          --fail-under-line 90 --fail-under-branch 90
+          build-cov
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage*.html
