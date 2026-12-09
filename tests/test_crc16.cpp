@@ -7,8 +7,9 @@ TEST(Crc16CcittFalse, MatchesCatalogueCheckValue) {
     EXPECT_EQ(cdh::crc16_ccitt_false(input), 0x29B1);
 }
 
-TEST(Crc16CcittFalse, EmptyInputReturns____) {
-    // code
+TEST(Crc16CcittFalse, EmptyInputReturnsInitialValue) {
+    constexpr std::span<const std::uint8_t> input{};
+    EXPECT_EQ(cdh::crc16_ccitt_false(input), 0xFFFF);
 }
 
 TEST(Crc16CcittFalse, SingleBitFlipChangesCrc) {
