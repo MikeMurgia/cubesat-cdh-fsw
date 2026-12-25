@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include <array>
+#include <span>
 #include "crc16.hpp"
 
 TEST(Crc16CcittFalse, MatchesCatalogueCheckValue) {
@@ -17,9 +18,9 @@ TEST(Crc16CcittFalse, SingleBitFlipChangesCrc) {
 
     for (std::size_t byte_index = 0; byte_index < input.size(); ++byte_index) {
         for (int bit = 0; bit < 8; ++bit) {
-            input[byte_index] ^= static_cast<std::uint8_t>(1u << bit);  // more advanced and correct version of this idea: input[byte_index] ^= 0x01;
+            input[byte_index] ^= static_cast<std::uint8_t>(1U << bit);  // more advanced and correct version of this idea: input[byte_index] ^= 0x01;
             EXPECT_NE(cdh::crc16_ccitt_false(input), 0x29B1) << "byte " << byte_index << " bit " << bit;
-            input[byte_index] ^= static_cast<std::uint8_t>(1u << bit);
+            input[byte_index] ^= static_cast<std::uint8_t>(1U << bit);
         }
     }
 }

@@ -52,4 +52,4 @@ jobs:
       - name: clang-tidy
         run: |
           clang-tidy --version
-          clang-tidy -p build src/*.cpp
+          clang-tidy -p build src/*.cpp tests/*.cpp

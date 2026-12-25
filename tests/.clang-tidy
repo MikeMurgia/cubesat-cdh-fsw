@@ -1,0 +1,12 @@
+# Test code relaxations (each has a reason):
+# - magic numbers: test inputs and expected values are literals by design
+# - cognitive complexity: GoogleTest assertion macros expand into many branches
+# - unchecked optional access: clang-tidy can't see that ASSERT_TRUE(x.has_value()) returns early
+# - constant array index: tests index arrays with loop variables
+InheritParentConfig: true
+Checks: >
+  -readability-magic-numbers,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -readability-function-cognitive-complexity,
+  -bugprone-unchecked-optional-access,
+  -cppcoreguidelines-pro-bounds-constant-array-index
