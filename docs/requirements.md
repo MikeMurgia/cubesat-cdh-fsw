@@ -32,4 +32,4 @@
 | FSW-009 | The flight software shall identify as invalid any received input shorter than the 6-octet primary header. | A header cannot be read from fewer than 6 octets; reading past the input would be undefined behavior. | MD-1, ICD-002 | T | `CcsdsPrimaryHeader.RejectsInputShorterThanHeader` | Verified |
 
 ## Notes
-1. **FSW-001 analysis.** The test covers all 72 single-bit errors in one 9-byte input. Detection of all single-bit errors for any input follows from CRC theory: a generator polynomial with more than one term detects every single-bit error. *(Add the reference you used.)*
+1. **FSW-001 analysis.** The test covers all 72 single-bit errors in one 9-byte input. Detection of all single-bit errors for any input follows from CRC theory: a generator polynomial with more than one term detects every single-bit error. 
