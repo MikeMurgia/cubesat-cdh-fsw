@@ -4,8 +4,8 @@
 
 Command and data handling (C&DH) flight software for a virtual CubeSat, in C++20 with no hardware required, growing into the full spacecraft-to-ground command and telemetry chain: a simulated radio link, Yamcs mission control, and an operator console. The emphasis is requirements-driven development with verification evidence: tests, coverage, static analysis, and traceability from mission need to requirement to passing test.
 
-> **Status:** v0.1 in progress. CRC-16 and command ring buffer complete;
-> CCSDS packet header and command dispatch next. Ground segment planned
+> **Status:** v0.1 in progress. CRC-16, command ring buffer, and CCSDS
+> primary header complete; command dispatch next. Ground segment planned
 > (v0.2 onward). See [Roadmap](#roadmap).
 
 ## Quality gates
