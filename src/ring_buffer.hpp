@@ -39,6 +39,7 @@ public:
     [[nodiscard]] bool empty() const noexcept { return count_ == 0; }
     [[nodiscard]] bool full() const noexcept { return count_ == Capacity; }
     [[nodiscard]] std::uint32_t overflow_count() const noexcept { return overflow_; }
+    void reset_overflow_count() noexcept { overflow_ = 0; }
 
 private:
     std::array<T, Capacity> data_{};

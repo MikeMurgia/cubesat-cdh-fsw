@@ -83,3 +83,13 @@ TEST(RingBuffer, PopFromEmptyReturnsNothingAndChangesNothing) {
     EXPECT_EQ(buffer.size(), 0U);
     EXPECT_EQ(buffer.overflow_count(), 0U); // counters unchanged
 }
+// FSW-014 support: overflow counter can be reset
+TEST(RingBuffer, ResetOverflowCountZeroesCounter) {
+    cdh::RingBuffer<std::uint8_t, 1> buffer;
+    ASSERT_TRUE(buffer.push(1));
+    EXPECT_FALSE(buffer.push(2));
+    ASSERT_EQ(buffer.overflow_count(), 1U);
+    buffer.reset_overflow_count();
+    EXPECT_EQ(buffer.overflow_count(), 0U);
+    EXPECT_EQ(buffer.size(), 1U);  // contents untouched
+}
