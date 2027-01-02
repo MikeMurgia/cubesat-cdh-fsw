@@ -32,7 +32,7 @@ Every pull request must pass all of these in CI:
 |---|---|---|
 | Compiler warnings | GCC `-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion` | Warnings are errors |
 | Unit tests | GoogleTest + CTest (34 tests) | All must pass |
-| Structural coverage | gcov + gcovr | ≥ 90% line and branch on `src/` (currently 100% / 100%) |
+| Structural coverage | gcov + gcovr | ≥ 90% line and branch on `flight/src/` (currently 100% / 100%) |
 | Static analysis | clang-tidy, MISRA-inspired check subset (see `.clang-tidy`), applied to flight code and tests | Findings are errors; any suppression names the check and states why |
 
 ## Build and test
@@ -69,8 +69,9 @@ Full list with dates: [docs/decisions.md](docs/decisions.md).
 ## Repository layout
 
 ```
-src/       flight software modules
-tests/     unit tests (GoogleTest)
+flight/src/     flight software modules (C++20)
+flight/tests/   flight unit tests (GoogleTest)
+ground/         ground software and integration tests (Python, from v0.2)
 docs/      mission context, requirements, decision log
 ```
 
