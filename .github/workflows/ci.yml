@@ -33,7 +33,7 @@ jobs:
       - name: Coverage report
         run: >
           mkdir -p coverage &&
-          gcovr --root . --filter src/ --txt-metric branch
+          gcovr --root . --filter flight/src/ --txt-metric branch
           --html-details coverage/index.html
           --fail-under-line 90 --fail-under-branch 90
           build-cov
@@ -52,4 +52,4 @@ jobs:
       - name: clang-tidy
         run: |
           clang-tidy --version
-          clang-tidy -p build src/*.cpp tests/*.cpp
+          clang-tidy -p build flight/src/*.cpp flight/tests/*.cpp
