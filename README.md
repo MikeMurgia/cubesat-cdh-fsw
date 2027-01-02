@@ -1,6 +1,6 @@
 # CubeSat Flight and Ground Software
 
-[![CI](https://github.com/MikeMurgia/cubesat-cdh-fsw/actions/workflows/ci.yml/badge.svg)](https://github.com/MikeMurgia/cubesat-cdh-fsw/actions/workflows/ci.yml)
+[![CI](https://github.com/MikeMurgia/cubesat-flight-ground-software/actions/workflows/ci.yml/badge.svg)](https://github.com/MikeMurgia/cubesat-flight-ground-software/actions/workflows/ci.yml)
 
 Command and data handling (C&DH) flight software for a virtual CubeSat, in C++20 with no hardware required, growing into the full spacecraft-to-ground command and telemetry chain: a simulated radio link, Yamcs mission control, and an operator console. The emphasis is requirements-driven development with verification evidence: tests, coverage, static analysis, and traceability from mission need to requirement to passing test.
 
