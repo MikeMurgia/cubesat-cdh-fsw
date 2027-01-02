@@ -22,7 +22,7 @@ bool CommandDispatcher::receive(std::span<const std::uint8_t> packet) noexcept {
         return false;
     }
     CommandPacket slot;
-    std::copy(packet.begin(), packet.end(), slot.bytes.begin());
+    std::ranges::copy(packet, slot.bytes.begin());
     slot.length = packet.size();
     return queue_.push(slot);
 }
