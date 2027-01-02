@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(cdh_core src/crc16.cpp src/ccsds.cpp)
+add_library(cdh_core src/crc16.cpp src/ccsds.cpp src/command.cpp)
 target_include_directories(cdh_core PUBLIC src)
 target_compile_options(cdh_core PRIVATE -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion)
 option(CDH_ENABLE_COVERAGE "Instrument cdh_core for coverage" OFF)

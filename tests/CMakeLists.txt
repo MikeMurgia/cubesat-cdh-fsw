@@ -4,7 +4,7 @@ FetchContent_Declare(googletest
   GIT_TAG        v1.15.2)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(cdh_tests test_crc16.cpp test_ring_buffer.cpp test_ccsds.cpp)
+add_executable(cdh_tests test_crc16.cpp test_ring_buffer.cpp test_ccsds.cpp test_command.cpp)
 target_link_libraries(cdh_tests PRIVATE cdh_core GTest::gtest_main)
 
 include(GoogleTest)
