@@ -41,31 +41,53 @@ bool CommandDispatcher::process_next() noexcept {
 }
 
 RejectReason CommandDispatcher::validate_and_execute(std::span<const std::uint8_t> packet) noexcept {
-    // YOUR CODE. Each check returns its RejectReason as soon as it fails.
-    // Order matters: integrity checks come before content checks (DEC-024).
-    //
-    // 1. Decode the header with decode_primary_header(packet).
-    //    Empty optional -> return RejectReason::InvalidHeader;       (FSW-007..009)
-    // 2. packet.size() < kMinCommandPacketSize -> RejectReason::TooShort
-    // 3. CRC check (FSW-002):
-    //    - crc_offset = packet.size() - kCrcSize
-    //    - read the received CRC big-endian from packet[crc_offset] and packet[crc_offset + 1]
-    //      (same pattern as the CCSDS decoder)
-    //    - compare with crc16_ccitt_false(packet.first(crc_offset))
-    //    - mismatch -> RejectReason::CrcMismatch
-    // 4. !header->is_telecommand -> RejectReason::NotTelecommand    (ICD-006)
-    // 5. header->apid != kCdhApid -> RejectReason::WrongApid        (ICD-006)
-    // 6. opcode = packet[kOpcodeOffset]
-    //    args   = packet.subspan(kOpcodeOffset + 1, crc_offset - kOpcodeOffset - 1)
-    // 7. switch (static_cast<Opcode>(opcode)):
-    //    - Noop:          args must be empty, else InvalidArguments; ++accepted_; return None
-    //    - ResetCounters: args must be empty, else InvalidArguments;
-    //                     reset_counters(); return None  (NOT counted, DEC-023)
-    //    - SetHkPeriod:   exactly kHkPeriodArgSize arg byte, value in
-    //                     [kMinHkPeriodSeconds, kMaxHkPeriodSeconds], else InvalidArguments;
-    //                     store it in hk_period_seconds_; ++accepted_; return None
-    // 8. After the switch (opcode matched no case): return RejectReason::UnknownOpcode
-    (void)packet;  // placeholder: remove when implemented
+    const std::optional<PrimaryHeader> header = decode_primary_header(packet);
+    if (!header.has_value()) {
+        return RejectReason::InvalidHeader;
+    }
+    if (packet.size() < kMinCommandPacketSize) {
+        return RejectReason::TooShort;
+    }
+
+    const std::size_t crc_offset = packet.size() - kCrcSize;
+    const auto received_crc = static_cast<std::uint16_t>(
+        (packet[crc_offset] << kBitsPerByte) | packet[crc_offset + 1]);
+    if (crc16_ccitt_false(packet.first(crc_offset)) != received_crc) {
+        return RejectReason::CrcMismatch;
+    }
+    if (!header->is_telecommand) {
+        return RejectReason::NotTelecommand;
+    }
+    if (header->apid != kCdhApid) {
+        return RejectReason::WrongApid;
+    }
+
+    const std::uint8_t opcode = packet[kOpcodeOffset];
+    const std::span<const std::uint8_t> args = packet.subspan(kOpcodeOffset + 1, crc_offset - kOpcodeOffset - 1);
+
+    switch (static_cast<Opcode>(opcode)) {
+        case Opcode::Noop:
+            if (!args.empty()) {
+                return RejectReason::InvalidArguments;
+            }
+            ++accepted_;
+            return RejectReason::None;
+        case Opcode::ResetCounters:
+            if (!args.empty()) {
+                return RejectReason::InvalidArguments;
+            }
+            reset_counters();  // the reset itself is not counted (DEC-023)
+            return RejectReason::None;
+        case Opcode::SetHkPeriod: {
+            if (args.size() != kHkPeriodArgSize || args[0] < kMinHkPeriodSeconds ||
+                args[0] > kMaxHkPeriodSeconds) {
+                return RejectReason::InvalidArguments;
+            }
+            hk_period_seconds_ = args[0];
+            ++accepted_;
+            return RejectReason::None;
+        }
+    }
     return RejectReason::UnknownOpcode;
 }
 
